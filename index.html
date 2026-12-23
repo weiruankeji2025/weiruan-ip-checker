@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IP 检测：归属 / 风险评分 / 流媒体与 AI 解锁 · 威软科技</title>
+<meta name="description" content="查本机或任意 IP 的归属、ISP、代理/VPN/Tor/机房信号与风险评分，记录 Netflix、Disney+、ChatGPT、Claude 等流媒体与 AI 解锁实测，生成可分享报告。威软科技 weiruan.org">
+<style>
+:root{--bg:#0d1117;--card:#161b22;--line:#30363d;--text:#e6edf3;--muted:#8b949e;--accent:#00c2ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:26px;margin:8px 0 4px}h2{font-size:19px;margin:0 0 10px}
+.sub{color:var(--muted);margin:0 0 14px;font-size:14px}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:16px 0}
+input[type=text],select{background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:10px;font-size:15px}
+input[type=text]{flex:1;min-width:220px}
+.btn{background:var(--accent);color:#00222e;border:0;border-radius:8px;padding:10px 16px;font-size:15px;font-weight:600;cursor:pointer}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0;align-items:center}
+.status{color:var(--muted);min-height:24px;margin:6px 0}.status.err{color:#ff7b72}
+.ipbig{font:700 30px/1.3 ui-monospace,monospace;word-break:break-all}
+table{border-collapse:collapse;margin:10px 0}th,td{text-align:left;padding:6px 18px 6px 0;vertical-align:top}
+th{color:var(--muted);font-weight:500;white-space:nowrap}
+.badge{border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:13px}
+.badge.ok{color:#3fb950}.badge.bad{color:#ff7b72;border-color:#ff7b72}
+.risk{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.bar{height:10px;background:var(--bg);border-radius:999px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#3fb950,#d29922,#f85149)}
+.svc{display:flex;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.svcname{flex:1;min-width:170px}
+footer{margin-top:32px;color:var(--muted);font-size:13px}
+a{color:#58a6ff}code{background:var(--bg);padding:1px 5px;border-radius:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🌐 IP 检测</h1>
+  <p class="sub">归属 / ISP / 代理·VPN·Tor·机房信号 / 风险评分 / 流媒体与 AI 解锁记录。配套油猴脚本 <code>weiruan-ip-checker.user.js</code> 可在任意页面用菜单一键检测当前出口 IP。</p>
+
+  <section>
+    <h2>🔍 IP 查询</h2>
+    <div class="row">
+      <button class="btn" id="queryMine">查我的 IP</button>
+      <input type="text" id="ipInput" placeholder="或输入任意 IPv4 / IPv6 地址">
+      <button class="btn ghost" id="queryIp">查询</button>
+    </div>
+    <p class="status" id="status"></p>
+    <div id="infoResult"></div>
+  </section>
+
+  <section>
+    <h2>🎬🤖 流媒体 / AI 解锁</h2>
+    <p class="sub">点「去实测」在对应官网确认当前出口 IP 能否使用，回来选结果（保存在本机浏览器）。本工具不绕过地区限制，只做记录与汇总。</p>
+    <div id="unlockList"></div>
+    <p class="sub" id="unlockSummary" style="margin-top:12px"></p>
+    <div class="row"><button class="btn ghost" id="resetUnlock">重置解锁记录</button></div>
+  </section>
+
+  <section>
+    <h2>📋 检测报告</h2>
+    <div class="row">
+      <button class="btn" id="copyReport">复制 Markdown 报告</button>
+      <button class="btn ghost" id="dlReport">下载报告</button>
+      <label><input type="checkbox" id="showFullIp"> 报告显示完整 IP（默认打码）</label>
+    </div>
+  </section>
+
+  <footer>数据来自 ipwho.is / ipapi.co 等公开接口；风险评分为启发式估算，解锁状态以各服务实测为准。<br>
+  <a href="https://weiruan.org">威软科技 weiruan.org</a> · GPL-3.0 开源</footer>
+</div>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
